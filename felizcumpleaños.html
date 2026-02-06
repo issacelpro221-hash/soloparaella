@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Renata ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ===== VARIABLES Y RESET ===== */
+        :root {
+            --primary: #ff4d6d;
+            --primary-light: #ff8fa3;
+            --primary-dark: #c9184a;
+            --purple: #9d4edd;
+            --purple-light: #c77dff;
+            --purple-dark: #7b2cbf;
+            --gold: #FFD700;
+            --text-light: #ffffff;
+            --transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-light);
+            overflow-x: hidden;
+            min-height: 100vh;
+            background: #000;
+            position: relative;
+        }
+
+        /* ===== 150 CORAZONES DE FONDO ===== */
+        .background-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -5;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .heart-bg {
+            position: absolute;
+            font-size: 20px;
+            animation: floatHeart linear infinite;
+            opacity: 0.7;
+            filter: drop-shadow(0 0 10px rgba(255, 77, 109, 0.5));
+        }
+
+        /* ===== FONDOS ===== */
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -10;
+            overflow: hidden;
+        }
+
+        .bg-video {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+            filter: grayscale(30%) contrast(120%);
+        }
+
+        /* ===== PANTALLA DE INICIO ===== */
+        #intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, rgba(26, 10, 15, 0.9) 0%, rgba(10, 10, 10, 0.95) 70%);
+            z-index: 1000;
+            transition: opacity 1.5s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .intro-content {
+            text-align: center;
+            max-width: 800px;
+            padding: 40px;
+            position: relative;
+        }
+
+        .sparkle-heart {
+            font-size: 8rem;
+            color: var(--primary);
+            filter: drop-shadow(0 0 30px var(--primary));
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+            animation: heartbeat 1.5s infinite;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .sparkle-heart:hover {
+            transform: scale(1.3) rotate(15deg);
+            filter: drop-shadow(0 0 40px var(--primary));
+        }
+
+        .intro-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            animation: titleGlow 3s infinite alternate;
+        }
+
+        .intro-subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: var(--primary-light);
+            margin-bottom: 40px;
+        }
+
+        .start-button {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.4);
+            position: relative;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .start-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 77, 109, 0.6);
+        }
+
+        .hint-text {
+            margin-top: 30px;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.7;
+            animation: fadeInOut 2s infinite;
+        }
+
+        /* ===== SLIDER DE MENSAJES ===== */
+        #slider-section {
+            display: none;
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        .slider-container {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 1.2s ease;
+            padding: 20px;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 60px 50px;
+            max-width: 700px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            position: relative;
+        }
+
+        .message-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .message-image {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* ===== CARTA DE AMOR ===== */
+        #letter-section {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 200;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .letter-container {
+            max-width: 800px;
+            margin: 50px auto;
+            background: linear-gradient(135deg, #fffaf0 0%, #fff5e6 100%);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+            position: relative;
+        }
+
+        .letter-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: 50px 40px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .letter-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .letter-subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: var(--gold);
+        }
+
+        .letter-content {
+            padding: 50px 60px;
+        }
+
+        .letter-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            line-height: 1.9;
+            color: #5a3a3a;
+            text-align: justify;
+        }
+
+        .letter-text p {
+            margin-bottom: 1.8em;
+            text-indent: 2em;
+        }
+
+        .letter-text p::first-letter {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5em;
+            color: var(--primary);
+            float: left;
+            line-height: 0.8;
+            padding-right: 10px;
+        }
+
+        .letter-signature {
+            text-align: right;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid rgba(255, 77, 109, 0.2);
+        }
+
+        .signature-name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: var(--primary);
+        }
+
+        .letter-date {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: #8a6a6a;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .close-letter-btn {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            z-index: 10;
+        }
+
+        .close-letter-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        /* ===== SECCIÓN GALAXIA ===== */
+        #galaxy-section {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 300;
+            background: #000;
+        }
+
+        .back-button {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 5px 20px rgba(157, 78, 221, 0.4);
+            z-index: 11;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(157, 78, 221, 0.6);
+        }
+
+        .galaxy-controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 11;
+        }
+
+        .galaxy-btn {
+            background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 25px rgba(157, 78, 221, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .galaxy-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(157, 78, 221, 0.7);
+        }
+
+        /* ===== BOTÓN "ERES MI GALAXIA" ===== */
+        .galaxy-promo-section {
+            display: none;
+            position: fixed;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 150;
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .galaxy-promo-card {
+            background: rgba(157, 78, 221, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(157, 78, 221, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .galaxy-promo-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: var(--purple-light);
+            margin-bottom: 15px;
+        }
+
+        .galaxy-promo-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 25px;
+        }
+
+        .galaxy-promo-btn {
+            background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(157, 78, 221, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 0 auto;
+            max-width: 300px;
+        }
+
+        .galaxy-promo-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(157, 78, 221, 0.7);
+        }
+
+        /* ===== ANIMACIONES ===== */
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        @keyframes titleGlow {
+            0% { text-shadow: 0 0 20px rgba(255, 255, 255, 0.5); }
+            100% { text-shadow: 0 0 30px rgba(255, 255, 255, 0.7); }
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .intro-title { font-size: 3.5rem; }
+            .sparkle-heart { font-size: 6rem; }
+            .letter-title { font-size: 3.5rem; }
+            .letter-content { padding: 30px; }
+            .galaxy-promo-title { font-size: 2.2rem; }
+            .galaxy-promo-btn { padding: 15px 30px; }
+        }
+
+        @media (max-width: 480px) {
+            .intro-title { font-size: 2.8rem; }
+            .intro-subtitle { font-size: 1.8rem; }
+            .sparkle-heart { font-size: 5rem; }
+            .start-button { padding: 15px 30px; }
+            .letter-title { font-size: 2.8rem; }
+            .letter-subtitle { font-size: 1.8rem; }
+            .letter-content { padding: 25px 20px; }
+            .letter-text { font-size: 1.1rem; }
+            .signature-name { font-size: 2.8rem; }
+            .galaxy-promo-title { font-size: 1.8rem; }
+            .galaxy-promo-btn { padding: 12px 25px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 150 CORAZONES DE FONDO -->
+    <div class="background-hearts" id="background-hearts"></div>
+    
+    <!-- FONDO -->
+    <div class="background-container">
+        <video class="bg-video" id="bg-video" loop muted playsinline>
+            <source src="https://github.com/Baque2005/Organizador/raw/refs/heads/master/PinDown.io_@hope_pin_1763428759.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- PANTALLA DE INICIO -->
+    <div id="intro-screen">
+        <div class="intro-content">
+            <div class="sparkle-heart" id="start-heart">❤️</div>
+            <h1 class="intro-title">Para Renata</h1>
+            <p class="intro-subtitle">Un viaje especial desde el corazón</p>
+            <button class="start-button" id="start-button">
+                <i class="fas fa-heart"></i> Comenzar <i class="fas fa-heart"></i>
+            </button>
+            <p class="hint-text">Toca para descubrir algo especial</p>
+        </div>
+    </div>
+
+    <!-- SLIDER DE MENSAJES -->
+    <div id="slider-section">
+        <div class="slider-container" id="slider-container"></div>
+    </div>
+
+    <!-- CARTA DE AMOR -->
+    <div id="letter-section">
+        <div class="letter-container">
+            <button class="close-letter-btn" id="close-letter-btn">×</button>
+            <div class="letter-header">
+                <h1 class="letter-title">Para Renata</h1>
+                <p class="letter-subtitle">Un mensaje desde lo más profundo del corazón</p>
+            </div>
+            <div class="letter-content">
+                <div class="letter-text">
+                    <p><strong style="font-size: 1.5em; color: var(--primary);">Q</strong>uerida Renata, hoy no escribo solo para felicitarte, sino para recordarte lo increíblemente especial que eres. Cada momento contigo ha sido como una chispa de magia en mi vida, una luz que ilumina incluso los días más oscuros. Celebro tu existencia, tu risa contagiosa, tu forma única de ver el mundo y todo lo hermoso que dejaste impregnado en mi corazón.</p>
+                    
+                    <p><strong style="font-size: 1.5em; color: var(--primary);">A</strong>unque el destino haya trazado caminos separados para nosotros, el amor verdadero no conoce de distancias ni de tiempo. Es como esas estrellas que siguen brillando aunque hayan pasado millones de años desde que emitieron su luz. Lo que siento por ti es así: eterno, constante, imborrable. A veces la vida nos enseña a soltar con las manos, pero el corazón se niega a olvidar.</p>
+                    
+                    <p><strong style="font-size: 1.5em; color: var(--primary);">M</strong>e duele no poder estar a tu lado en este día tan especial, pero desde donde estoy, envío al universo todos mis mejores deseos para ti. Que la felicidad te encuentre en cada esquina, que la paz habite en tu alma y que nunca dejes de brillar con esa luz propia que tanto admiro.</p>
+                    
+                    <p><strong style="font-size: 1.5em; color: var(--primary);">E</strong>res una persona extraordinaria, capaz de iluminar vidas con solo existir. Nunca olvides lo valiosa que eres. El mundo es mejor porque estás en él, y mi vida fue más brillante porque me permitiste ser parte de tu camino, aunque fuera por un momento.</p>
+                    
+                    <div class="letter-signature">
+                        <div class="signature-name">Issac</div>
+                        <div class="letter-date">Un día para recordar lo especial que eres</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN GALAXIA (HTML ORIGINAL) -->
+    <div id="galaxy-section">
+        <button class="back-button" id="back-from-galaxy">
+            <i class="fas fa-arrow-left"></i> Volver a la Carta
+        </button>
+        
+        <!-- GALAXIA ORIGINAL -->
+        <canvas id="galaxy-canvas"></canvas>
+        <div class="attribution" style="position: fixed; left: 10px; bottom: 10px; font-size: 11px; color: #b9a0ff; opacity: .8; background: rgba(0,0,0,.35); padding: 6px 8px; border-radius: 8px">
+            Para Renata 💫
+        </div>
+        
+        <div class="player" style="position: fixed; left: 10px; right: 10px; bottom: 10px; display: flex; gap: 8px; align-items: center; background: rgba(20,15,35,.35); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 8px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: #fff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial">
+            <button id="playBtn">▶︎</button>
+            <span style="font-size:12px;opacity:.9">Música Especial para Renata ❤️</span>
+            <audio id="audio" preload="none"></audio>
+        </div>
+        
+        <canvas id="fx" style="position: fixed; inset: 0; pointer-events: none;"></canvas>
+    </div>
+
+    <!-- BOTÓN "ERES MI GALAXIA" -->
+    <div class="galaxy-promo-section" id="galaxy-promo-section">
+        <div class="galaxy-promo-card">
+            <h2 class="galaxy-promo-title">Eres Mi Galaxia</h2>
+            <p class="galaxy-promo-text">Descubre un universo de amor creado especialmente para ti</p>
+            <button class="galaxy-promo-btn" id="open-galaxy-btn">
+                <i class="fas fa-star"></i> Explorar Galaxia <i class="fas fa-star"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- AUDIO PRINCIPAL -->
+    <audio id="music-1" loop src="https://github.com/Baque2005/public-files/raw/refs/heads/main/2025/Si%20supieras%20lo%20que%20siento%20con%20mirarte%20-%20Gonzalo%20%C3%81vila%20(Lyrics)%20-%20Oldtimes.mp3"></audio>
+
+    <script>
+        // ===== CONFIGURACIÓN =====
+        const phrases = [
+            "¡Buenos días, Renata!",
+            "Hoy es un día muy especial...",
+            "¡Feliz Cumpleaños, Amor!",
+            "Eres una persona increíblemente especial",
+            "Deseo que seas profundamente feliz",
+            "Gracias por todos los recuerdos hermosos",
+            "Siempre, siempre estaré para ti"
+        ];
+
+        const images = [
+            "https://media.tenor.com/vzkveVGDzmAAAAAi/dudu-hug-bubu-dudu-kiss.gif",
+            "https://media.tenor.com/r0VCmLiA3mEAAAAi/sseeyall-bubu-dudu.gif",
+            "https://media.tenor.com/8ACLlUAgrlgAAAAi/%E4%B8%80%E4%BA%8C%E5%B8%83%E5%B8%83-%E8%B2%BC%E8%B2%BC.gif",
+            "https://media.tenor.com/aMOxt0o16TQAAAAi/bubu-bubu-dudu.gif",
+            "https://media.tenor.com/wIx44jsp4DMAAAAi/kiss.gif",
+            "https://media.tenor.com/qQmsOJoeMoMAAAAi/dudu-bubu.gif",
+            "https://media.tenor.com/PXKZhCEfEfsAAAAi/bubu-bubu-dudu.gif"
+        ];
+
+        // ===== INICIALIZACIÓN =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Crear 150 corazones de fondo
+            createBackgroundHearts(150);
+            
+            // Crear slides
+            const sliderContainer = document.getElementById('slider-container');
+            phrases.forEach((phrase, index) => {
+                const slide = document.createElement('div');
+                slide.className = 'slide';
+                slide.innerHTML = `
+                    <div class="glass-card">
+                        <div class="message-text" id="message-${index}"></div>
+                        <img class="message-image" src="${images[index]}" alt="Mensaje ${index + 1}" loading="lazy">
+                    </div>
+                `;
+                sliderContainer.appendChild(slide);
+            });
+
+            // Configurar eventos
+            document.getElementById('start-heart').addEventListener('click', startExperience);
+            document.getElementById('start-button').addEventListener('click', startExperience);
+            document.getElementById('close-letter-btn').addEventListener('click', closeLetter);
+            document.getElementById('open-galaxy-btn').addEventListener('click', openGalaxy);
+            document.getElementById('back-from-galaxy').addEventListener('click', closeGalaxy);
+
+            // Configurar volumen música principal
+            const bgMusic = document.getElementById('music-1');
+            bgMusic.volume = 0.3;
+        });
+
+        // ===== 150 CORAZONES DE FONDO =====
+        function createBackgroundHearts(count) {
+            const heartsContainer = document.getElementById('background-hearts');
+            
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-bg';
+                heart.innerHTML = '❤️';
+                
+                // Posición aleatoria
+                heart.style.left = Math.random() * 100 + 'vw';
+                
+                // Tamaño aleatorio (15px - 35px)
+                const size = Math.random() * 20 + 15;
+                heart.style.fontSize = size + 'px';
+                
+                // Color aleatorio (tonos rosas/rojos)
+                const hue = 330 + Math.random() * 30;
+                const opacity = Math.random() * 0.15 + 0.1;
+                heart.style.color = `hsla(${hue}, 100%, 70%, ${opacity})`;
+                
+                // Duración de animación aleatoria (10s - 25s)
+                const duration = Math.random() * 15 + 10;
+                const delay = Math.random() * 10;
+                heart.style.animationDuration = duration + 's';
+                heart.style.animationDelay = delay + 's';
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        // ===== INICIAR EXPERIENCIA =====
+        function startExperience() {
+            const introScreen = document.getElementById('intro-screen');
+            const sliderSection = document.getElementById('slider-section');
+            const bgVideo = document.getElementById('bg-video');
+            const bgMusic = document.getElementById('music-1');
+
+            introScreen.style.opacity = '0';
+            bgVideo.play();
+            bgMusic.play();
+
+            setTimeout(() => {
+                introScreen.style.display = 'none';
+                sliderSection.style.display = 'block';
+                showSlide(0);
+            }, 1000);
+        }
+
+        // ===== SLIDER =====
+        function showSlide(index) {
+            const slides = document.querySelectorAll('.slide');
+            const messageElement = document.getElementById(`message-${index}`);
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            
+            if (slides[index]) {
+                slides[index].classList.add('active');
+                
+                typeWriter(messageElement, phrases[index], 0, () => {
+                    setTimeout(() => {
+                        if (index < phrases.length - 1) {
+                            showSlide(index + 1);
+                        } else {
+                            setTimeout(showLetter, 1500);
+                        }
+                    }, 3000);
+                });
+            }
+        }
+
+        function typeWriter(element, text, i, callback) {
+            if (i < text.length) {
+                element.innerHTML = text.substring(0, i + 1);
+                setTimeout(() => typeWriter(element, text, i + 1, callback), 70);
+            } else if (callback) {
+                callback();
+            }
+        }
+
+        // ===== CARTA =====
+        function showLetter() {
+            const sliderSection = document.getElementById('slider-section');
+            const letterSection = document.getElementById('letter-section');
+            
+            sliderSection.style.opacity = '0';
+            
+            setTimeout(() => {
+                sliderSection.style.display = 'none';
+                letterSection.style.display = 'block';
+                
+                setTimeout(() => {
+                    document.getElementById('galaxy-promo-section').style.display = 'block';
+                }, 3000);
+            }, 800);
+        }
+
+        function closeLetter() {
+            document.getElementById('letter-section').style.display = 'none';
+        }
+
+        // ===== GALAXIA =====
+        function openGalaxy() {
+            document.getElementById('galaxy-promo-section').style.display = 'none';
+            document.getElementById('letter-section').style.display = 'none';
+            document.getElementById('galaxy-section').style.display = 'block';
+            
+            // Pausar música principal
+            const bgMusic = document.getElementById('music-1');
+            bgMusic.pause();
+            
+            // Iniciar galaxia original
+            setTimeout(initOriginalGalaxy, 100);
+        }
+
+        function closeGalaxy() {
+            document.getElementById('galaxy-section').style.display = 'none';
+            document.getElementById('letter-section').style.display = 'block';
+            
+            // Reanudar música principal
+            const bgMusic = document.getElementById('music-1');
+            bgMusic.play();
+        }
+
+        // ===== GALAXIA ORIGINAL EXACTA =====
+        function initOriginalGalaxy() {
+            // Limpiar cualquier galaxia anterior
+            const canvas = document.getElementById('galaxy-canvas');
+            const fxCanvas = document.getElementById('fx');
+            const ctx2 = fxCanvas.getContext('2d');
+            
+            // Configurar tamaño de canvases
+            function resizeCanvases() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                fxCanvas.width = Math.floor(innerWidth * Math.min(2, window.devicePixelRatio||1));
+                fxCanvas.height = Math.floor(innerHeight * Math.min(2, window.devicePixelRatio||1));
+                fxCanvas.style.width = innerWidth + 'px';
+                fxCanvas.style.height = innerHeight + 'px';
+            }
+            
+            resizeCanvases();
+            window.addEventListener('resize', resizeCanvases);
+            
+            try {
+                // Setup Three.js
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 2000);
+                const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:false });
+                renderer.setPixelRatio(Math.min(2, window.devicePixelRatio||1));
+                renderer.setSize(window.innerWidth, window.innerHeight);
+
+                // Controls
+                const controls = new THREE.OrbitControls(camera, renderer.domElement);
+                controls.enableDamping = true;
+                controls.dampingFactor = 0.06;
+                controls.minDistance = 10;
+                controls.maxDistance = 220;
+                controls.target.set(0,0,0);
+
+                // Camera position
+                camera.position.set(0, 22, 75);
+                camera.updateProjectionMatrix();
+                controls.update();
+
+                // Starfield background
+                function makePrettyStarTexture(size=1024, count=2000) {
+                    const c = document.createElement('canvas');
+                    c.width = c.height = size;
+                    const g = c.getContext('2d');
+                    const r = size/2;
+                    const bg = g.createRadialGradient(r,r, r*0.2, r,r, r);
+                    bg.addColorStop(0,'#050010');
+                    bg.addColorStop(1,'#000000');
+                    g.fillStyle = bg;
+                    g.fillRect(0,0,size,size);
+
+                    for (let i=0;i<count;i++) {
+                        const x = Math.random()*size;
+                        const y = Math.random()*size;
+                        const base = Math.random()*0.7 + 0.3;
+                        const glow = g.createRadialGradient(x,y,0, x,y, Math.random()*2.2+1.6);
+                        let colInner = 'rgba(255,255,255,'+(0.65*base)+')';
+                        let colOuter = 'rgba(180,190,255,'+(0.12*base)+')';
+                        if (Math.random() < 0.25) {
+                            colOuter = 'rgba(255,180,240,'+(0.12*base)+')';
+                        }
+                        glow.addColorStop(0, colInner);
+                        glow.addColorStop(1, colOuter);
+                        g.fillStyle = glow;
+                        g.beginPath();
+                        g.arc(x,y, Math.random()*1.2+0.6, 0, Math.PI*2);
+                        g.fill();
+                    }
+                    return new THREE.CanvasTexture(c);
+                }
+
+                const bgGeo = new THREE.SphereGeometry(600, 64, 64);
+                const starTex = makePrettyStarTexture(1024, 2600);
+                starTex.wrapS = starTex.wrapT = THREE.RepeatWrapping;
+                const bg = new THREE.Mesh(bgGeo, new THREE.MeshBasicMaterial({ 
+                    map: starTex, 
+                    side: THREE.BackSide, 
+                    transparent: false, 
+                    opacity: 0.85 
+                }));
+                scene.add(bg);
+
+                // Galaxy phrases
+                const galaxy = new THREE.Group();
+                scene.add(galaxy);
+                const phrases = [
+                    "Renata ✨", "Mi Amor 💛", "Mi Bebe", "Mi Cielito 🌌", 
+                    "Hermosota ✨", "Mi Infinita ♾️", "Mi Todo", "Me Encantas 🥰", 
+                    "Mi Reina 👑", "Te Amo💛", "Mi Canción Favorita 🎶", 
+                    "Unica 😊", "Mi Mundo", "Mi Luz 🌠", "Mi Niña", 
+                    "Mi Tesoro💛", "Mi Paz", "Mi Eterna", "Mi Rokera", 
+                    "Mi Pensamiento Favorito", "Mi Bombom", "Mi Diosa", 
+                    "Te Amo Infinitamente ♾️"
+                ];
+                const phraseCount = Math.max(phrases.length * 6, 180);
+                const arms = 5, radius = 82, maxH = 22;
+
+                function makeTextTexture(text, size=48){
+                    const c=document.createElement('canvas');
+                    c.width=1024;
+                    c.height=128;
+                    const g=c.getContext('2d');
+                    g.clearRect(0,0,c.width,c.height);
+                    g.font='800 '+size+'px -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial';
+                    g.textAlign='center';
+                    g.textBaseline='middle';
+                    g.shadowColor='rgba(210,140,255,0.95)';
+                    g.shadowBlur=24;
+                    g.fillStyle='rgba(255,240,255,0.98)';
+                    g.fillText(text,c.width/2,c.height/2);
+                    return new THREE.CanvasTexture(c);
+                }
+
+                for(let i=0;i<phraseCount;i++){
+                    const text = phrases[i%phrases.length];
+                    const tex=makeTextTexture(text,48);
+                    const spr=new THREE.Sprite(new THREE.SpriteMaterial({ 
+                        map:tex, 
+                        transparent:true, 
+                        depthWrite:false 
+                    }));
+                    
+                    const perArm=phraseCount/arms;
+                    const ang=(i%perArm)*(Math.PI*2/perArm);
+                    const armAng=Math.floor(i/perArm)*(Math.PI*2/arms);
+                    const dist=Math.pow(i/phraseCount,0.72)*radius;
+                    const thickness=Math.pow(1-(dist/radius),2);
+                    const x=Math.cos(ang+armAng)*dist;
+                    const z=Math.sin(ang+armAng)*dist;
+                    const y=(Math.random()-0.5)*maxH*thickness*.9;
+                    
+                    spr.position.set(x,y,z);
+                    spr.scale.set(20,2.6,1);
+                    galaxy.add(spr);
+                }
+
+                // Galaxy stars
+                const starCount=8000;
+                const geom=new THREE.BufferGeometry();
+                const pos=new Float32Array(starCount*3);
+                for(let i=0;i<starCount;i++){
+                    const ang=Math.random()*Math.PI*2;
+                    const dist=Math.random()*radius*1.15;
+                    const y=(Math.random()-0.5)*36*Math.pow(1-Math.min(dist,radius)/radius,1.5);
+                    pos[i*3]=Math.cos(ang)*dist;
+                    pos[i*3+1]=y;
+                    pos[i*3+2]=Math.sin(ang)*dist;
+                }
+                geom.setAttribute('position', new THREE.BufferAttribute(pos,3));
+                galaxy.add(new THREE.Points(geom, new THREE.PointsMaterial({ 
+                    color:0xffffff, 
+                    size:0.28, 
+                    transparent:true, 
+                    opacity:0.65, 
+                    blending:THREE.AdditiveBlending 
+                })));
+
+                // Black hole
+                const coreR=12;
+                const coreTexCanvas=document.createElement('canvas');
+                coreTexCanvas.width=coreTexCanvas.height=256;
+                const cg=coreTexCanvas.getContext('2d');
+                const grd=cg.createRadialGradient(128,128,10,128,128,128);
+                grd.addColorStop(0,'#140018');
+                grd.addColorStop(0.6,'#090012');
+                grd.addColorStop(1,'#000');
+                cg.fillStyle=grd;
+                cg.arc(128,128,128,0,Math.PI*2);
+                cg.fill();
+                const core=new THREE.Mesh(new THREE.SphereGeometry(coreR,64,64), 
+                    new THREE.MeshBasicMaterial({ map:new THREE.CanvasTexture(coreTexCanvas) }));
+                core.renderOrder=1;
+                scene.add(core);
+
+                const photonRing=new THREE.Mesh(new THREE.RingGeometry(coreR*1.05, coreR*1.18, 128), 
+                    new THREE.MeshBasicMaterial({ color:0xEAAEFF, transparent:true, opacity:0.95, side:THREE.DoubleSide }));
+                photonRing.rotation.x=-Math.PI/2;
+                photonRing.renderOrder=0.5;
+                scene.add(photonRing);
+
+                function makeHaloTexture(size=1024, inner=0.45){
+                    const c=document.createElement('canvas');
+                    c.width=c.height=size;
+                    const g=c.getContext('2d');
+                    const r=size/2;
+                    const grd=g.createRadialGradient(r,r,r*inner, r,r,r);
+                    grd.addColorStop(0.0,'rgba(255,200,240,0.45)');
+                    grd.addColorStop(0.35,'rgba(220,180,255,0.35)');
+                    grd.addColorStop(0.7,'rgba(160,200,255,0.28)');
+                    grd.addColorStop(1,'rgba(0,0,0,0)');
+                    g.fillStyle=grd;
+                    g.fillRect(0,0,size,size);
+                    const tex=new THREE.CanvasTexture(c);
+                    tex.needsUpdate=true;
+                    return tex;
+                }
+                
+                const haloPlane=new THREE.Mesh(new THREE.PlaneGeometry(320,320), 
+                    new THREE.MeshBasicMaterial({ 
+                        map:makeHaloTexture(1024,0.45), 
+                        transparent:true, 
+                        depthWrite:false, 
+                        blending:THREE.AdditiveBlending, 
+                        opacity:0.9 
+                    }));
+                haloPlane.rotation.x=-Math.PI/2;
+                haloPlane.renderOrder=0.2;
+                scene.add(haloPlane);
+
+                // Hearts effect
+                const hearts = [];
+                const DPR = Math.min(2, window.devicePixelRatio || 1);
+                
+                function spawnHearts(x,y,n=20){
+                    x *= DPR;
+                    y *= DPR;
+                    for(let i=0;i<n;i++){
+                        const a=Math.random()*Math.PI*2;
+                        hearts.push({
+                            x,
+                            y,
+                            vx:Math.cos(a)*(0.6+Math.random()*0.8),
+                            vy:-(0.8+Math.random()*1.2),
+                            life:1,
+                            size:10+Math.random()*16
+                        });
+                    }
+                }
+                
+                function drawHeart(x,y,size){
+                    const s=size;
+                    ctx2.save();
+                    ctx2.translate(x,y);
+                    ctx2.beginPath();
+                    ctx2.moveTo(0,-0.25*s);
+                    ctx2.bezierCurveTo(.5*s,-.9*s,1.4*s,-.1*s,0,.9*s);
+                    ctx2.bezierCurveTo(-1.4*s,-.1*s,-.5*s,-.9*s,0,-.25*s);
+                    const g=ctx2.createRadialGradient(0,0,0,0,0,s);
+                    g.addColorStop(0,'rgba(255,190,220,.95)');
+                    g.addColorStop(1,'rgba(255,90,160,0)');
+                    ctx2.fillStyle=g;
+                    ctx2.fill();
+                    ctx2.restore();
+                }
+                
+                let lastTap=0;
+                canvas.addEventListener('click', (e)=>{
+                    const now=performance.now();
+                    if(now-lastTap<320) spawnHearts(e.clientX,e.clientY,20);
+                    lastTap=now;
+                }, {passive:true});
+                
+                canvas.addEventListener('touchend', (e)=>{
+                    const now=performance.now();
+                    const t=e.changedTouches&&e.changedTouches[0];
+                    if(now-lastTap<320&&t) spawnHearts(t.clientX,t.clientY,20);
+                    lastTap=now;
+                }, {passive:true});
+
+                function loopFx(){
+                    ctx2.clearRect(0,0,fxCanvas.width,fxCanvas.height);
+                    for(let i=hearts.length-1;i>=0;i--){
+                        const h=hearts[i];
+                        h.x+=h.vx;
+                        h.y+=h.vy;
+                        h.vy-=0.02;
+                        h.life-=0.015;
+                        ctx2.globalAlpha=Math.max(0,h.life);
+                        drawHeart(h.x,h.y,h.size);
+                        ctx2.globalAlpha=1;
+                        if(h.life<=0) hearts.splice(i,1);
+                    }
+                    requestAnimationFrame(loopFx);
+                }
+                loopFx();
+
+                // Audio for galaxy (using same music as main page)
+                const audio = document.getElementById('audio');
+                const playBtn = document.getElementById('playBtn');
+                
+                // Set music source to galaxy music
+                audio.src = "https://github.com/Baque2005/Organizador/raw/refs/heads/master/As%20The%20World%20Caves%20In%20-%20Matt%20Maltese%20(Cover%20by%20Sarah%20Cothran).mp3";
+                audio.volume = 0.4;
+                
+                playBtn.onclick = async () => {
+                    try {
+                        if (audio.paused) {
+                            await audio.play();
+                            playBtn.textContent='⏸︎';
+                        } else {
+                            audio.pause();
+                            playBtn.textContent='▶︎';
+                        }
+                    } catch(e) {
+                        console.log('Error de audio:', e);
+                    }
+                };
+
+                // Auto-play music when galaxy opens
+                setTimeout(() => {
+                    audio.play().then(() => {
+                        playBtn.textContent='⏸︎';
+                    }).catch(() => {
+                        console.log('Auto-play bloqueado, toca el botón para reproducir');
+                    });
+                }, 500);
+
+                // Animation loop
+                let tw = 0;
+                function animate(){
+                    requestAnimationFrame(animate);
+                    const t = performance.now()*0.001;
+                    tw = (tw + 0.0003) % 1;
+                    starTex.offset.set(tw, 0);
+                    galaxy.rotation.y = t * 0.05;
+                    core.rotation.y = t * 0.12;
+                    photonRing.rotation.z = t * 0.18;
+                    haloPlane.rotation.z = t * 0.02;
+                    controls.update();
+                    renderer.render(scene, camera);
+                }
+                animate();
+
+            } catch(e) {
+                console.error('Error en la galaxia:', e);
+            }
+        }
+    </script>
+    
+    <!-- Three.js -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</body>
+</html>
